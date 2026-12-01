@@ -47,7 +47,7 @@ D.caveats.forEach(c=>{const li=document.createElement('li');li.textContent=c;$('
 ['fg','fv','fq','fa','ft'].forEach(i=>$(i).onchange=render);
 function vis(r){const g=$('fg').value,v=$('fv').value,q=$('fq').value,a=$('fa').value,t=$('ft').value;
  return (!g||r.collection==g)&&(!v||r.variant==v)&&(!q||r.qa==q)&&(!t||r.asset_type==t)&&(!a||(a=='1')==!!AP[k(r)])}
-function media(r,big){return r.asset_type=='video'?`<video src="${r.asset_url}#t=6" ${big?'controls autoplay':'muted loop playsinline preload="metadata"'}></video>`:`<img src="${r.asset_url}" loading="lazy" alt="${esc(r.title+' '+r.variant)}">`}
+function media(r,big){return r.asset_type=='video'?`<video src="${r.asset_url}${big?"":"#t=6"}" ${big?'controls autoplay':'muted loop playsinline preload="metadata"'}></video>`:`<img src="${r.asset_url}" loading="lazy" alt="${esc(r.title+' '+r.variant)}">`}
 let cur=[],ci=0;
 function render(){const n=D.rows.length,p=D.rows.filter(r=>r.qa=='PASS').length,ap=D.rows.filter(r=>AP[k(r)]).length;
  $('chips').innerHTML=[`${n} assets`,`$${D.spend.toFixed(2)} of $${D.cap} cap`,`${p} passed`,`${n-p} failed`,`${ap} of ${n} approved`].map(c=>`<span class="chip">${c}</span>`).join('');
